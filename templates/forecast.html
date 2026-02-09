@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Forecast Results - ForecastAI</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .metrics-summary {
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .metric {
+      background: #f8fafc;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      min-width: 150px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .metric h3 {
+      color: #64748b;
+      margin-bottom: 5px;
+    }
+    .metric p {
+      color: #2563eb;
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .export-btn {
+      background: #10b981;
+      color: white;
+      padding: 8px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .chart-wrapper {
+      position: relative;
+      height: 500px;
+      margin-bottom: 30px;
+    }
+    .forecast-table {
+      width: 100%;
+      border-collapse: collapse;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+    .forecast-table th, .forecast-table td {
+      padding: 12px;
+      text-align: center;
+      border: 1px solid #e2e8f0;
+    }
+    .forecast-table th {
+      background-color: #2563eb;
+      color: white;
+    }
+    .forecast-table tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    select {
+      padding: 8px 12px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link"><i class="fas fa-arrow-left"></i> Back to Home</a>
+
+    <div class="section-title">
+      <h2>Forecast Results</h2>
+      <p>Forecast details for your uploaded data</p>
+    </div>
+
+    <div class="controls">
+      <div>
+        <label for="chartType">Chart Type:</label>
+        <select id="chartType">
+          <option value="line" selected>Line</option>
+          <option value="bar">Bar</option>
+          <option value="area">Area</option>
+        </select>
+      </div>
+      <div>
+        <a href="#" class="export-btn" id="export-csv"><i class="fas fa-file-csv"></i> Export CSV</a>
+      </div>
+    </div>
+
+    <div class="metrics-summary">
+      <div class="metric">
+        <h3>Mean Absolute Error</h3>
+        <p>{{ forecast.metrics.mae | round(2) }}</p>
+      </div>
+      <div class="metric">
+        <h3>Root Mean Squared Error</h3>
+        <p>{{ forecast.metrics.rmse | round(2) }}</p>
+      </div>
+      <div class="metric">
+        <h3>Forecast Accuracy</h3>
+        <p>{{ forecast.metrics.accuracy | round(2) }}%</p>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="forecastChart"></canvas>
+    </div>
+
+    <table class="forecast-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Forecast</th>
+          <th>Lower CI</th>
+          <th>Upper CI</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in forecast.forecast %}
+        <tr>
+          <td>{{ row.Date | datetimeformat('%b-%Y') }}</td>
+          <td>{{ row.Forecast | round(2) }}</td>
+          <td>{{ row.Lower_CI | round(2) }}</td>
+          <td>{{ row.Upper_CI | round(2) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="{{ url_for('static', filename='js/forecast.js') }}"></script>
+  <script>
+    // Get data from data attributes and ensure it's properly parsed
+    document.addEventListener('DOMContentLoaded', function() {
+      const chartDataElement = document.getElementById('chartData');
+      if (!chartDataElement) {
+        console.error('Chart data element not found');
+        return;
+      }
+
+      try {
+        const historicalData = JSON.parse(chartDataElement.dataset.historical);
+        const forecastData = JSON.parse(chartDataElement.dataset.forecast);
+        
+        console.log('Parsed Historical Data:', historicalData);
+        console.log('Parsed Forecast Data:', forecastData);
+        
+        if (historicalData && forecastData) {
+          initializeChart(historicalData, forecastData);
+        } else {
+          console.error('Missing data after parsing');
+        }
+      } catch (error) {
+        console.error('Error parsing chart data:', error);
+      }
+    });
+  </script>
+  <!-- Hidden element to store data -->
+  <div id="chartData" 
+       data-historical='{{ forecast.historical_data | tojson | safe }}'
+       data-forecast='{{ forecast.forecast | tojson | safe }}'
+       style="display: none;">
+  </div>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForecastAI - Frequently Asked Questions</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #10b981;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --light-gray: #e2e8f0;
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: var(--light);
+      color: var(--dark);
+    }
+    header {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      z-index: 10;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+    .page-header {
+      padding-top: 150px;
+      text-align: center;
+      padding-bottom: 40px;
+    }
+    .page-header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    .page-header p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto 80px;
+      padding: 0 20px;
+    }
+    .faq-item {
+      background: white;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 20px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-question:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+    .faq-answer {
+      padding: 0 20px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease, padding 0.3s ease;
+      border-top: 1px solid var(--light-gray);
+    }
+    .faq-answer.active {
+      padding: 20px;
+      max-height: 500px;
+    }
+    .faq-answer p {
+      margin-bottom: 10px;
+      line-height: 1.6;
+      color: var(--gray);
+    }
+    .faq-answer ul {
+      margin-left: 20px;
+      margin-bottom: 10px;
+    }
+    .faq-answer ul li {
+      margin-bottom: 5px;
+      color: var(--gray);
+    }
+    .cta-section {
+      background: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+    .cta-container {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .cta-container h2 {
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+    .cta-container p {
+      margin-bottom: 30px;
+      color: var(--gray);
+    }
+    /* Responsive styles */
+    @media (max-width: 592px) {
+      .nav-links {
+        display: none;
+      }
+      .page-header h1 {
+        font-size: 2rem;
+      }
+      .page-header p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <i class="fas fa-chart-line"></i> ForecastAI
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('main.home') }}">Home</a>
+      <a href="{{ url_for('main.faq') }}">FAQ</a>
+      <a href="{{ url_for('main.about') }}">About</a>      
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('auth.logout') }}" class="btn" style="margin-left: 20px;">Logout</a>
+      {% else %}
+      <a href="{{ url_for('auth.login') }}" class="btn" style="margin-left: 20px;">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+</header>
+
+<section class="page-header">
+  <h1>Frequently Asked Questions</h1>
+  <p>Find answers to common questions about ForecastAI</p>
+</section>
+
+<div class="faq-container">
+  <div class="faq-item">
+    <div class="faq-question">
+      How does ForecastAI work?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>ForecastAI uses advanced machine learning algorithms to analyze your historical sales data and generate accurate forecasts. Our process works in three simple steps:</p>
+      <ul>
+        <li>Upload your sales data in CSV or Excel format</li>
+        <li>Our AI automatically detects patterns, seasonality, and trends</li>
+        <li>View your forecast results with interactive visualizations</li>
+      </ul>
+      <p>The system accounts for various factors including seasonal patterns, growth trends, and market variables to provide the most accurate forecasts possible.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      What file formats are supported?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>ForecastAI currently supports the following file formats:</p>
+      <ul>
+        <li>CSV (Comma Separated Values)</li>
+        <li>Excel (.xlsx, .xls)</li>
+      </ul>
+      <p>Your data should include at minimum a date column and a sales/quantity column. For best results, we recommend including additional data points like product categories, regions, or marketing spend if available.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      How much data do I need for accurate forecasts?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>For optimal forecast accuracy, we recommend at least 12 months of historical data. This allows our AI to identify seasonal patterns and trends. However, our system can still generate forecasts with as little as 3 months of data, though accuracy may be reduced.</p>
+      <p>The more historical data you provide, the more accurate your forecasts will be, especially for businesses with strong seasonal patterns.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Is my data secure and private?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, data security and privacy are our top priorities:</p>
+      <ul>
+        <li>All data is encrypted both in transit and at rest</li>
+        <li>We do not share your data with any third parties</li>
+        <li>Your data is only used to generate your forecasts</li>
+        <li>You can request deletion of your data at any time</li>
+      </ul>
+      <p>We comply with industry-standard security practices and regulations to ensure your business data remains completely confidential.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      How far into the future can you forecast?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>ForecastAI can generate forecasts for various time horizons:</p>
+      <ul>
+        <li>Short-term: 1-3 months (highest accuracy)</li>
+        <li>Medium-term: 3-6 months</li>
+        <li>Long-term: 6-12 months</li>
+      </ul>
+      <p>You can select your preferred forecast horizon when generating your forecast. Keep in mind that longer-term forecasts naturally have wider confidence intervals due to increasing uncertainty over time.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Can I export my forecast results?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, you can export your forecast results in multiple formats:</p>
+      <ul>
+        <li>CSV file for further analysis</li>
+        <li>Excel spreadsheet with formatted data</li>
+        <li>PDF report with visualizations</li>
+        <li>Interactive dashboard link (shareable with your team)</li>
+      </ul>
+      <p>This makes it easy to incorporate your forecasts into presentations, reports, or your existing business planning tools.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Is ForecastAI really free to use?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>Yes, our basic forecasting service is completely free to use. This includes:</p>
+      <ul>
+        <li>Up to 5 forecasts per month</li>
+        <li>Standard forecast horizon (up to 6 months)</li>
+        <li>Basic visualization tools</li>
+        <li>CSV exports</li>
+      </ul>
+      <p>We also offer premium plans with advanced features, higher forecast limits, longer forecast horizons, and priority support. You can view our pricing plans on our website.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      What industries does ForecastAI work best for?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>ForecastAI is designed to work across a wide range of industries, including:</p>
+      <ul>
+        <li>Retail and e-commerce</li>
+        <li>Manufacturing</li>
+        <li>Consumer packaged goods</li>
+        <li>Food and beverage</li>
+        <li>Pharmaceuticals</li>
+        <li>Technology</li>
+        <li>Services</li>
+      </ul>
+      <p>Our algorithms are adaptable to various business models and can account for industry-specific patterns and trends.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      How accurate are the forecasts?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>ForecastAI typically achieves forecast accuracy rates of 85-95% for short-term forecasts (1-3 months) and 75-85% for medium-term forecasts (3-6 months), measured by MAPE (Mean Absolute Percentage Error).</p>
+      <p>Accuracy depends on several factors including:</p>
+      <ul>
+        <li>Quality and quantity of historical data</li>
+        <li>Industry and market volatility</li>
+        <li>Presence of clear seasonal patterns</li>
+        <li>External factors (which can be added as variables)</li>
+      </ul>
+      <p>We provide confidence intervals with all forecasts so you can understand the range of possible outcomes.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <div class="faq-question">
+      Do I need to create an account?
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="faq-answer">
+      <p>While you can generate a basic forecast without creating an account, we recommend signing up for a free account to:</p>
+      <ul>
+        <li>Save your forecast history</li>
+        <li>Access your forecasts across devices</li>
+        <li>Compare multiple forecast scenarios</li>
+        <li>Receive update notifications when new features are available</li>
+      </ul>
+      <p>Account creation is quick, requiring only an email address and password.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', () => {
+        const answer = question.nextElementSibling;
+        const icon = question.querySelector('i');
+        
+        // Toggle active class
+        answer.classList.toggle('active');
+        
+        // Toggle icon
+        if (answer.classList.contains('active')) {
+          icon.classList.remove('fa-chevron-down');
+          icon.classList.add('fa-chevron-up');
+        } else {
+          icon.classList.remove('fa-chevron-up');
+          icon.classList.add('fa-chevron-down');
+        }
+        
+        // Close other answers
+        const allAnswers = document.querySelectorAll('.faq-answer');
+        const allIcons = document.querySelectorAll('.faq-question i');
+        
+        allAnswers.forEach((item, index) => {
+          if (item !== answer && item.classList.contains('active')) {
+            item.classList.remove('active');
+            allIcons[index].classList.remove('fa-chevron-up');
+            allIcons[index].classList.add('fa-chevron-down');
+          }
+        });
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

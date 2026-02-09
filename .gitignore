@@ -1,0 +1,21 @@
+﻿# Python
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# IDE / Editor settings
+.vscode/
+.idea/
+
+# Uploads, temp files
+uploads/
+instance/
+forecasts/
+
+# OS files
+.DS_Store
+Thumbs.db

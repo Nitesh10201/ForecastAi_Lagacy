@@ -1,0 +1,391 @@
+<!-- Improvements for index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ForecastAI - Free Automated Sales Forecasting</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    /* Same styling from your original index.html with additions */
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #10b981;
+      --dark: #1e293b;
+      --light: #f8fafc;
+      --gray: #64748b;
+      --light-gray: #e2e8f0;
+    }
+    * {
+      margin: 0; padding: 0; box-sizing: border-box;
+      font-family: 'Inter', sans-serif;
+    }
+    body {
+      background: var(--light);
+      color: var(--dark);
+    }
+    header {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: fixed;
+      width: 100%;
+      z-index: 10;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+    .hero {
+      padding-top: 150px;
+      text-align: center;
+      padding-bottom: 80px;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--gray);
+      margin-bottom: 2rem;
+    }
+    .flash-messages {
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .alert {
+      padding: 15px;
+      border-radius: 5px;
+      margin-bottom: 15px;
+      text-align: center;
+      opacity: 1;
+      transition: opacity 0.5s ease;
+    }
+    .alert-success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .alert-danger {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .alert-info {
+      background-color: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    .file-upload-container {
+      margin: 40px auto;
+      max-width: 600px;
+      background: white;
+      border-radius: 10px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .file-upload-area {
+      border: 2px dashed var(--primary);
+      padding: 40px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .file-upload-area:hover {
+      background-color: rgba(37, 99, 235, 0.05);
+    }
+    .file-upload-btn {
+      width: 100%;
+      margin-top: 20px;
+      padding: 12px;
+      background: var(--secondary);
+      border: none;
+      border-radius: 5px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .file-upload-btn:hover {
+      background: #059669;
+    }
+    .features {
+      padding: 80px 20px;
+      background: white;
+    }
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .features-title {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+    .feature-card {
+      background: var(--light);
+      border-radius: 10px;
+      padding: 30px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .feature-card h3 {
+      margin-bottom: 15px;
+      color: var(--dark);
+    }
+    .feature-card p {
+      color: var(--gray);
+    }
+    /* Responsive styles */
+    @media (max-width: 592px) {
+      .nav-links {
+        display: none;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .hero p {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="logo">
+      <i class="fas fa-chart-line"></i> ForecastAI
+    </div>
+    <div class="nav-links">
+      <a href="{{ url_for('main.home') }}">Home</a>
+      <a href="#features">Features</a>
+      <!--a href="index.html#dashboard">Dashboard</a-->
+      <a href="{{ url_for('main.faq') }}">FAQ</a>
+      <a href="{{ url_for('main.about') }}">About</a>
+      {% if current_user.is_authenticated %}
+      <a href="{{ url_for('auth.logout') }}" class="btn" style="margin-left: 20px;">Logout</a>
+    {% else %}
+      <a href="{{ url_for('auth.login') }}" class="btn" style="margin-left: 20px;">Login</a>
+    {% endif %}
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>AI-Powered Automobiles Sales Forecasting</h1>
+  <p>Upload your sales data file and generate accurate forecasts instantly for FREE.</p>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-messages">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}" data-message-type="flash">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <div id="upload" class="file-upload-container">
+    <form id="uploadForm">
+      <div class="file-upload-area" id="dropZone">
+        <input type="file" id="fileInput" name="file" style="display: none;" accept=".csv, .xlsx, .xls">
+        <p id="uploadText"><i class="fas fa-cloud-upload-alt" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>Drag & Drop or Click to Upload File</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: var(--gray);">Supported formats: CSV, Excel</p>
+      </div>
+      <button type="submit" class="file-upload-btn"><i class="fas fa-chart-line"></i> Generate Forecast</button>
+    </form>
+  </div>
+</section>
+
+<!-- New Features Section -->
+<section id="features" class="features">
+  <div class="features-container">
+    <div class="features-title">
+      <h2>Why Choose ForecastAI?</h2>
+      <p>Our platform offers powerful forecasting capabilities with an easy-to-use interface</p>
+    </div>
+    
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-robot"></i>
+        </div>
+        <h3>AI-Powered Accuracy</h3>
+        <p>Our advanced machine learning algorithms provide superior forecast accuracy compared to traditional methods.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-bolt"></i>
+        </div>
+        <h3>Instant Results</h3>
+        <p>Get your forecast results in seconds, not hours or days like traditional forecasting methods.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">
+          <i class="fas fa-lock"></i>
+        </div>
+        <h3>Secure & Private</h3>
+        <p>Your data is encrypted and never shared with third parties. We prioritize your privacy and security.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- JS Section -->
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Auto-hide flash messages after 10 seconds
+    const flashMessages = document.querySelectorAll('.alert[data-message-type="flash"]');
+    flashMessages.forEach(message => {
+      setTimeout(() => {
+        message.style.opacity = '0';
+        message.style.transition = 'opacity 0.5s ease';
+        setTimeout(() => message.remove(), 500);
+      }, 10000);
+    });
+
+    const dropZone = document.getElementById('dropZone');
+    const fileInput = document.getElementById('fileInput');
+    const uploadForm = document.getElementById('uploadForm');
+    const uploadText = document.getElementById('uploadText');
+
+    dropZone.addEventListener('click', () => fileInput.click());
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length) {
+        uploadText.innerHTML = `<i class="fas fa-file-alt" style="font-size: 1.5rem; margin-bottom: 10px; display: block;"></i>${fileInput.files[0].name}`;
+      }
+    });
+
+    dropZone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropZone.style.backgroundColor = 'rgba(37, 99, 235, 0.1)';
+    });
+
+    dropZone.addEventListener('dragleave', (e) => {
+      e.preventDefault();
+      dropZone.style.backgroundColor = 'transparent';
+    });
+
+    dropZone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      fileInput.files = e.dataTransfer.files;
+      if (fileInput.files.length) {
+        uploadText.innerHTML = `<i class="fas fa-file-alt" style="font-size: 1.5rem; margin-bottom: 10px; display: block;"></i>${fileInput.files[0].name}`;
+      }
+      dropZone.style.backgroundColor = 'transparent';
+    });
+
+    uploadForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!fileInput.files.length) {
+        alert("Please select a file!");
+        return;
+      }
+      
+      // Show loading indicator
+      const submitBtn = uploadForm.querySelector('button[type="submit"]');
+      const originalBtnText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      submitBtn.disabled = true;
+      
+      const formData = new FormData();
+      formData.append('file', fileInput.files[0]);
+      
+      try {
+        const response = await fetch('/upload', {
+          method: 'POST',
+          body: formData
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+          // Show success message
+          const flashMessages = document.querySelector('.flash-messages');
+          if (!flashMessages) {
+            const newFlashMessages = document.createElement('div');
+            newFlashMessages.className = 'flash-messages';
+            document.querySelector('.hero').insertBefore(newFlashMessages, document.querySelector('.file-upload-container'));
+          }
+          
+          const successMessage = document.createElement('div');
+          successMessage.className = 'alert alert-success';
+          successMessage.innerHTML = '<i class="fas fa-check-circle"></i> File uploaded successfully! Generating forecast...';
+          document.querySelector('.flash-messages').appendChild(successMessage);
+          
+          // Wait for 2 seconds to show the message before redirecting
+          setTimeout(() => {
+            window.location.href = '/forecast/' + data.forecast_id;
+          }, 2000);
+        } else {
+          alert("Upload failed: " + (data.error || 'Unknown error'));
+          // Reset button
+          submitBtn.innerHTML = originalBtnText;
+          submitBtn.disabled = false;
+        }
+      } catch (error) {
+        alert("An error occurred during upload. Please try again.");
+        // Reset button
+        submitBtn.innerHTML = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
